@@ -30,7 +30,7 @@ export function ProjectsGrid({
   const Heading = headingAs;
 
   return (
-    <section id={id} className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
+    <section id={id} className="mx-auto max-w-5xl scroll-mt-28 px-6 py-24 md:scroll-mt-20">
       <Heading className="mb-12 text-3xl tracking-tight text-foreground md:text-4xl">
         {heading}
       </Heading>
@@ -99,8 +99,12 @@ export function ProjectsGrid({
                   <div className="flex items-center justify-between gap-3 border-t border-border pt-3 font-mono text-[11px] tracking-wide text-muted uppercase">
                     <span>
                       {dict.projects.stage[project.stage]}
-                      <span className="mx-2 text-border-strong">·</span>
-                      {dict.projects.status[project.status]}
+                      {project.status !== "active" ? (
+                        <>
+                          <span className="mx-2 text-border-strong">·</span>
+                          {dict.projects.status[project.status]}
+                        </>
+                      ) : null}
                     </span>
                     <span className="text-foreground opacity-0 transition-opacity group-hover:opacity-60">
                       →

@@ -10,16 +10,19 @@
     "projects": "Pet projects"
   },
   "a11y": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "primaryNav": "Primary navigation",
+    "languageSwitcher": "Language"
   },
   "hero": {
-    "name": "Siarhiej Piechcieraǔ",
+    "name": "Siarhiej Piechcieraŭ",
     "shortName": "Siaroža",
     "title": "Creative Generalist",
     "tagline": "Complex design problems. I build visual pipelines and computer vision prototypes with OpenCV and PyTorch — and tighten the systems already running.",
     "email": "Email",
     "telegram": "Telegram",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
   },
   "experience": {
     "heading": "Experience",
@@ -42,7 +45,9 @@
     "viewOnDribbble": "View on Dribbble",
     "viewOnYouTube": "Watch on YouTube",
     "slide": "{current} / {total}",
-    "goToImage": "Go to image {n} of {total}"
+    "goToImage": "Go to image {n} of {total}",
+    "prevSlide": "Previous image",
+    "nextSlide": "Next image"
   },
   "caseStudies": {
     "heading": "Case studies",
@@ -150,5 +155,10 @@
     "viewOnX": "View on X",
     "ndaNote": "Details under NDA.",
     "ndaPrivateTitle": "Project {name} is not public"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home"
   }
 }

@@ -9,4 +9,4 @@ locale: en
 title: RADZIMA font
 ---
 
-Latin and Cyrillic typeface drawn from a cinema title in Mahilioǔ. Heavy geometric display forms with tight counters, including Belarusian І and Ў.
+Latin and Cyrillic typeface drawn from a cinema title in Mahilioŭ. Heavy geometric display forms with tight counters, including Belarusian І and Ў.

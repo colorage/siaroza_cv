@@ -10,7 +10,9 @@
     "projects": "Пет-праекты"
   },
   "a11y": {
-    "skipToContent": "Перайсці да зместу"
+    "skipToContent": "Перайсці да зместу",
+    "primaryNav": "Асноўная навігацыя",
+    "languageSwitcher": "Мова"
   },
   "hero": {
     "name": "Сяргей Пехцераў",
@@ -19,7 +21,8 @@
     "tagline": "Складаныя дызайн-задачы. Будую візуальныя пайплайны і прататыпы камп’ютарнага зроку з OpenCV і PyTorch — і паляпшаю сістэмы, якія ўжо працуюць.",
     "email": "Email",
     "telegram": "Telegram",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
   },
   "experience": {
     "heading": "Досвед",
@@ -27,7 +30,7 @@
     "downloadCv": "Спампаваць CV",
     "caseStudies": "Кейсы",
     "caseStudyBack": "Назад да досведу",
-    "caseStudyContext": "Кантекст",
+    "caseStudyContext": "Кантэкст",
     "caseStudyProcess": "Працэс",
     "caseStudySolution": "Рашэнне",
     "caseStudyImpact": "Вынік",
@@ -42,12 +45,14 @@
     "viewOnDribbble": "Адкрыць на Dribbble",
     "viewOnYouTube": "Глядзець на YouTube",
     "slide": "{current} / {total}",
-    "goToImage": "Перайсці да выявы {n} з {total}"
+    "goToImage": "Перайсці да выявы {n} з {total}",
+    "prevSlide": "Папярэдняя выява",
+    "nextSlide": "Наступная выява"
   },
   "caseStudies": {
     "heading": "Кейсы",
     "back": "Назад да кейсаў",
-    "context": "Кантекст",
+    "context": "Кантэкст",
     "effort": "Намаганні",
     "duration": "Працягласць",
     "role": "Роля",
@@ -82,10 +87,10 @@
       "caption": "Тытулы з каталога агрэгатара. Змяніце тытр, градыент, памер і прапорцыі."
     },
     "chameleonColorways": {
-      "primary": "Primary",
-      "secondary": "Secondary",
+      "primary": "Асноўны",
+      "secondary": "Дадатковы",
       "illustrations": "Ілюстрацыя",
-      "caption": "Primary і secondary адценні выбіраюць патрэбны 3D-рэндэр. Пара — імя файла.",
+      "caption": "Асноўны і дадатковы адценні выбіраюць патрэбны 3D-рэндэр. Пара — імя файла.",
       "hues": {
         "0": "Чырвоны",
         "1": "Аранжавы",
@@ -109,12 +114,12 @@
       }
     },
     "designSystemGraph": {
-      "canvasLabel": "Граф дызайн-сістэмы — наведзенне вылучае сувязі, націск адкрывае нотатку",
-      "caption": "Сховішча Platform Graphic Design System — 89 вузлоў, 99 сувязей. Прокрутка для маштабу, перацягванне для панарамы, стрэлкі для руху.",
-      "previewLabel": "Перадпрагляд нотаткі",
-      "noteLabel": "Нотатка",
-      "unresolvedLabel": "Неразрешаная спасылка",
-      "noFile": "Гэты вузел згадваецца, але файла нотаткі ў сховішчы няма.",
+      "canvasLabel": "Граф дызайн-сістэмы — навядзенне вылучае сувязі, націск адкрывае нататку",
+      "caption": "Сховішча Platform Graphic Design System — 89 вузлоў, 99 сувязяў. Пракрутка для маштабу, перацягванне для панарамы, стрэлкі для руху.",
+      "previewLabel": "Перадпрагляд нататкі",
+      "noteLabel": "Нататка",
+      "unresolvedLabel": "Неіснуючая спасылка",
+      "noFile": "Гэты вузел згадваецца, але файла нататкі ў сховішчы няма.",
       "linksLabel": "Спасылкі",
       "noLinks": "Выходных спасылак няма.",
       "closePreview": "Закрыць перадпрагляд"
@@ -150,5 +155,10 @@
     "viewOnX": "Глядзець на X",
     "ndaNote": "Дэталі пад NDA.",
     "ndaPrivateTitle": "Праект {name} не публічны"
+  },
+  "notFound": {
+    "title": "Старонка не знойдзена",
+    "description": "Старонка, якую вы шукаеце, не існуе або была перанесена.",
+    "backHome": "На галоўную"
   }
 }

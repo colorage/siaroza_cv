@@ -100,6 +100,7 @@ export function PortfolioPiece({ shot, locale, dict }: Props) {
                   alt={title}
                   width={isAnimatedCover(shot) ? 400 : 1600}
                   height={isAnimatedCover(shot) ? 400 : 1200}
+                  decoding="async"
                   className="mx-auto h-auto w-full object-contain"
                 />
               </MediaFrame>
@@ -113,6 +114,9 @@ export function PortfolioPiece({ shot, locale, dict }: Props) {
               width={pageMeta.width}
               height={pageMeta.height}
               indexTemplate={dict.portfolio.slide}
+              prevLabel={dict.portfolio.prevSlide}
+              nextLabel={dict.portfolio.nextSlide}
+              eagerFirst
             />
           </PreviewWell>
         ) : null}
@@ -125,7 +129,7 @@ export function PortfolioPiece({ shot, locale, dict }: Props) {
           </div>
         ) : null}
 
-        {pageMeta ? (
+        {pageMeta && !showCarousel ? (
           <div className="mt-12 space-y-6">
             {pages.map((src, i) => (
               <PreviewWell
@@ -139,6 +143,8 @@ export function PortfolioPiece({ shot, locale, dict }: Props) {
                     alt={`${title} (${i + 1} / ${pages.length})`}
                     width={pageMeta.width}
                     height={pageMeta.height}
+                    loading="lazy"
+                    decoding="async"
                     className="h-auto w-full object-contain"
                     sizes="(max-width: 90rem) calc(100vw - 2rem), 90rem"
                     unoptimized={src.startsWith("/media/")}

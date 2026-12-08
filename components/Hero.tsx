@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { ContactActions } from "@/components/ContactActions";
 import { SkillCursorTrail } from "@/components/SkillCursorTrail";
 import type { Dictionary } from "@/lib/i18n";
@@ -8,25 +8,39 @@ type Props = {
 };
 
 export function Hero({ dict }: Props) {
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    alt: "",
+    width: 2027,
+    height: 1000,
+    sizes: "100vw",
+    src: "/hero_bg.jpg",
+  });
+  const {
+    props: { srcSet: mobileSrcSet, ...mobileRest },
+  } = getImageProps({
+    alt: dict.hero.name,
+    width: 720,
+    height: 900,
+    sizes: "100vw",
+    src: "/hero_portrait.jpg",
+  });
+
   return (
     <SkillCursorTrail>
-      <div className="relative aspect-[4/5] max-h-[72svh] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto md:max-h-none">
-        <Image
-          src="/hero_portrait.jpg"
-          alt={dict.hero.name}
-          fill
-          preload
-          sizes="100vw"
-          className="pointer-events-none object-cover object-[40%_18%] md:hidden"
-        />
-        <Image
-          src="/hero_bg.jpg"
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="pointer-events-none hidden object-cover object-[right_center] md:block"
-        />
+      <div className="relative z-0 aspect-[5/4] max-h-[46svh] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto md:max-h-none">
+        <picture className="block h-full w-full">
+          <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes="100vw" />
+          <img
+            {...mobileRest}
+            alt={dict.hero.name}
+            srcSet={mobileSrcSet}
+            loading="eager"
+            fetchPriority="high"
+            className="pointer-events-none h-full w-full object-cover object-[40%_20%] md:object-[right_center]"
+          />
+        </picture>
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent md:hidden"
@@ -40,7 +54,7 @@ export function Hero({ dict }: Props) {
           className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-28 bg-gradient-to-t from-background to-transparent md:block"
         />
       </div>
-      <div className="relative z-[1] mx-auto flex max-w-5xl flex-col justify-end px-6 pt-5 pb-14 md:min-h-[calc(100vh-3.5rem)] md:justify-center md:py-24">
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-col justify-end px-6 pt-5 pb-14 md:min-h-[calc(100vh-3.5rem)] md:justify-center md:py-24">
         <p className="animate-fade-up mb-3 text-[13px] tracking-[0.08em] text-muted uppercase md:mb-4">
           {dict.hero.shortName}
         </p>

@@ -28,6 +28,7 @@ export function pageMetadata({
   const alternateLocale = locales
     .filter((item) => item !== locale)
     .map(toOgLocale);
+  const socialTitle = path ? `${title} — Siaroža` : title;
 
   return {
     title,
@@ -37,7 +38,7 @@ export function pageMetadata({
       languages: languageAlternates(path),
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url: canonical,
       siteName: "Siaroža",
@@ -47,7 +48,7 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
     },
   };

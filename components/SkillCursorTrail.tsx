@@ -135,28 +135,17 @@ export function SkillCursorTrail({ children }: Props) {
     };
 
     const onPointer = (event: PointerEvent) => {
-      // iOS Safari often withholds touch pointermove while panning.
-      // Finger movement is handled via touchmove so the page can still scroll.
+      // Skip touch pointermove/scroll so mobile panning never litters the hero.
       if (event.pointerType === "touch" && event.type === "pointermove") return;
       onPoint(event.clientX, event.clientY);
     };
 
-    const onTouch = (event: TouchEvent) => {
-      const touch = event.touches[0] ?? event.changedTouches[0];
-      if (!touch) return;
-      onPoint(touch.clientX, touch.clientY);
-    };
-
     host.addEventListener("pointerdown", onPointer, { passive: true });
     host.addEventListener("pointermove", onPointer, { passive: true });
-    host.addEventListener("touchstart", onTouch, { passive: true });
-    host.addEventListener("touchmove", onTouch, { passive: true });
 
     return () => {
       host.removeEventListener("pointerdown", onPointer);
       host.removeEventListener("pointermove", onPointer);
-      host.removeEventListener("touchstart", onTouch);
-      host.removeEventListener("touchmove", onTouch);
       for (const timeout of timeouts) {
         window.clearTimeout(timeout);
       }
@@ -169,7 +158,7 @@ export function SkillCursorTrail({ children }: Props) {
       className="relative isolate overflow-hidden md:min-h-[calc(100vh-3.5rem)]"
     >
       {children}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
         {bubbles.map((bubble) => (
           <span
             key={bubble.id}

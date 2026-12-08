@@ -159,16 +159,23 @@ function loadExperience(): ExperienceItem[] {
   const rows = pairs.map(({ en, by, pl }, index) => {
     const id = str(en.data.id);
     if (!id) return null;
+    const enBullets = markdownBullets(en.body);
+    const byBullets = by?.body.trim() ? markdownBullets(by.body) : [];
+    const plBullets = pl?.body.trim() ? markdownBullets(pl.body) : [];
     const item: ExperienceItem = {
       id,
       start: str(en.data.start) ?? "",
       end: str(en.data.end) ?? "",
       company: str(en.data.company) ?? "",
-      role: localized(str(en.data.role), str(by?.data.role), str(pl?.data.role)),
+      role: localized(
+        str(en.data.role)?.trim(),
+        str(by?.data.role)?.trim() || undefined,
+        str(pl?.data.role)?.trim() || undefined,
+      ),
       bullets: {
-        en: markdownBullets(en.body),
-        by: markdownBullets(by?.body ?? en.body),
-        pl: markdownBullets(pl?.body ?? en.body),
+        en: enBullets,
+        by: byBullets.length > 0 ? byBullets : enBullets,
+        pl: plBullets.length > 0 ? plBullets : enBullets,
       },
     };
     return { order: orderOf(en.data, index), item };
@@ -301,16 +308,21 @@ function loadPortfolio(): PortfolioShot[] {
     const slug = str(en.data.slug);
     if (!slug) return null;
     const coverSrc = str(en.data.cover);
-    const description = en.body.trim()
-      ? localized(en.body.trim(), (by?.body ?? en.body).trim(), (pl?.body ?? en.body).trim())
-      : undefined;
+    const enDesc = en.body.trim();
+    const byDesc = by?.body.trim() || undefined;
+    const plDesc = pl?.body.trim() || undefined;
+    const description = enDesc ? localized(enDesc, byDesc, plDesc) : undefined;
     const links = loadPortfolioLinks(en.data, by?.data, pl?.data);
     const youtube = loadYoutube(en.data, by?.data, pl?.data);
     const video = loadVideo(en, by?.data, pl?.data);
     const pages = loadPages(en, en.data);
     const item: PortfolioShot = {
       slug,
-      title: localized(str(en.data.title), str(by?.data.title), str(pl?.data.title)),
+      title: localized(
+        str(en.data.title)?.trim(),
+        str(by?.data.title)?.trim() || undefined,
+        str(pl?.data.title)?.trim() || undefined,
+      ),
       ...(coverSrc ? { cover: resolveNoteAsset(en.dir, coverSrc) } : {}),
       ...(str(en.data.href) ? { href: str(en.data.href) } : {}),
       ...(description ? { description } : {}),
@@ -352,20 +364,36 @@ function loadCaseStudies(): CaseStudy[] {
     const slug = str(en.data.slug);
     if (!slug) return null;
     const enBody = preprocessMarkdown(en.body.trim(), en.dir);
-    const byBody = preprocessMarkdown((by?.body ?? en.body).trim(), en.dir);
-    const plBody = preprocessMarkdown((pl?.body ?? en.body).trim(), en.dir);
+    const byRaw = by?.body.trim();
+    const plRaw = pl?.body.trim();
+    const byBody = byRaw ? preprocessMarkdown(byRaw, en.dir) : undefined;
+    const plBody = plRaw ? preprocessMarkdown(plRaw, en.dir) : undefined;
     const stack = strList(en.data.stack);
     const relatedSlugs = strList(en.data.related);
     const cover = detectCaseStudyCover(en, slug);
-    const subtitleEn = str(en.data.subtitle);
+    const subtitleEn = str(en.data.subtitle)?.trim();
     const item: CaseStudy = {
       slug,
       experienceId: str(en.data.experienceId) ?? "",
-      title: localized(str(en.data.title), str(by?.data.title), str(pl?.data.title)),
+      title: localized(
+        str(en.data.title)?.trim(),
+        str(by?.data.title)?.trim() || undefined,
+        str(pl?.data.title)?.trim() || undefined,
+      ),
       ...(subtitleEn
-        ? { subtitle: localized(subtitleEn, str(by?.data.subtitle), str(pl?.data.subtitle)) }
+        ? {
+            subtitle: localized(
+              subtitleEn,
+              str(by?.data.subtitle)?.trim() || undefined,
+              str(pl?.data.subtitle)?.trim() || undefined,
+            ),
+          }
         : {}),
-      summary: localized(str(en.data.summary), str(by?.data.summary), str(pl?.data.summary)),
+      summary: localized(
+        str(en.data.summary)?.trim(),
+        str(by?.data.summary)?.trim() || undefined,
+        str(pl?.data.summary)?.trim() || undefined,
+      ),
       ...(cover ? { cover } : {}),
       ...(stack ? { stack } : {}),
       ...(enBody ? { body: localized(enBody, byBody, plBody) } : {}),
@@ -543,14 +571,13 @@ function loadProjects(): Project[] {
     if (!slug || !name) return null;
     const stage = isStage(en.data.stage) ? en.data.stage : "poc";
     const status = isStatus(en.data.status) ? en.data.status : "finished";
-    const description = localized(
-      str(en.data.description) ?? en.body.trim(),
-      str(by?.data.description) ?? (by?.body ?? en.body).trim(),
-      str(pl?.data.description) ?? (pl?.body ?? en.body).trim(),
-    );
-    const roleEn = str(en.data.role);
-    const roleBy = str(by?.data.role);
-    const rolePl = str(pl?.data.role);
+    const enDesc = str(en.data.description)?.trim() || en.body.trim();
+    const byDesc = str(by?.data.description)?.trim() || by?.body.trim() || undefined;
+    const plDesc = str(pl?.data.description)?.trim() || pl?.body.trim() || undefined;
+    const description = localized(enDesc, byDesc, plDesc);
+    const roleEn = str(en.data.role)?.trim();
+    const roleBy = str(by?.data.role)?.trim() || undefined;
+    const rolePl = str(pl?.data.role)?.trim() || undefined;
     const links = loadProjectLinks(en.data);
     const media = loadProjectMedia(en, by, pl);
     const gallery = loadGallery(en, by, pl);

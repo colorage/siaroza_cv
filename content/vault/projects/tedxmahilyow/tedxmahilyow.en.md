@@ -13,7 +13,7 @@ links:
     href: https://www.flickr.com/photos/187970690@N08/albums/72157713847203666
 logo: logo.png
 locale: en
-description: Independently organized TED conference in Mahilioǔ (2016–2019) — talks by local speakers, published on TED.com.
+description: Independently organized TED conference in Mahilioŭ (2016–2019) — talks by local speakers, published on TED.com.
 role: Volunteer, designer, stage decorator
 media:
   - type: image

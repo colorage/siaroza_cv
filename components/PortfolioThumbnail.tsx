@@ -46,16 +46,20 @@ function CardLink({
   className,
   children,
   ariaLabel,
+  tabIndex,
+  ariaHidden,
 }: {
   href?: string;
   external?: boolean;
   className: string;
   children: ReactNode;
   ariaLabel?: string;
+  tabIndex?: number;
+  ariaHidden?: boolean;
 }) {
   if (!href) {
     return (
-      <div className={className} aria-label={ariaLabel}>
+      <div className={className} aria-label={ariaLabel} aria-hidden={ariaHidden}>
         {children}
       </div>
     );
@@ -69,6 +73,8 @@ function CardLink({
         rel="noopener noreferrer"
         className={className}
         aria-label={ariaLabel}
+        tabIndex={tabIndex}
+        aria-hidden={ariaHidden}
       >
         {children}
       </a>
@@ -76,7 +82,13 @@ function CardLink({
   }
 
   return (
-    <Link href={href} className={className} aria-label={ariaLabel}>
+    <Link
+      href={href}
+      className={className}
+      aria-label={ariaLabel}
+      tabIndex={tabIndex}
+      aria-hidden={ariaHidden}
+    >
       {children}
     </Link>
   );
@@ -137,6 +149,7 @@ function GalleryThumbnail({
   external?: boolean;
   goToImageLabel: string;
 }) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const loopingRef = useRef(false);
   const loopTimerRef = useRef<number>(0);
@@ -144,6 +157,25 @@ function GalleryThumbnail({
   const pausedRef = useRef(false);
   const timingRef = useRef<ReturnType<typeof randomGalleryTiming> | null>(null);
   const [index, setIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const [loadedIndices, setLoadedIndices] = useState<number[]>(() => [0]);
+
+  const markSlidesLoaded = useCallback(
+    (idx: number) => {
+      if (srcs.length === 0) return;
+      const nextIdx = (idx + 1) % srcs.length;
+      setLoadedIndices((prev) => {
+        const hasCurrent = prev.includes(idx);
+        const hasNext = prev.includes(nextIdx);
+        if (hasCurrent && hasNext) return prev;
+        const next = [...prev];
+        if (!hasCurrent) next.push(idx);
+        if (!hasNext) next.push(nextIdx);
+        return next;
+      });
+    },
+    [srcs.length],
+  );
 
   const settleLoop = useCallback(() => {
     const el = scrollerRef.current;
@@ -177,12 +209,14 @@ function GalleryThumbnail({
     );
     indexRef.current = next;
     setIndex(next);
-  }, [settleLoop, srcs.length]);
+    markSlidesLoaded(next);
+  }, [markSlidesLoaded, settleLoop, srcs.length]);
 
   const goTo = useCallback(
     (next: number) => {
       const el = scrollerRef.current;
       if (!el) return;
+      markSlidesLoaded(next);
       const reduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
@@ -214,8 +248,25 @@ function GalleryThumbnail({
         behavior: reduced ? "auto" : "smooth",
       });
     },
-    [srcs.length],
+    [markSlidesLoaded, srcs.length],
   );
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const nextVisible = entry?.isIntersecting ?? false;
+        setIsVisible(nextVisible);
+        if (nextVisible) {
+          markSlidesLoaded(indexRef.current);
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [markSlidesLoaded]);
 
   useEffect(() => {
     const el = scrollerRef.current;
@@ -229,7 +280,7 @@ function GalleryThumbnail({
   }, [settleLoop]);
 
   useEffect(() => {
-    if (srcs.length < 2) return;
+    if (!isVisible || srcs.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
@@ -251,12 +302,13 @@ function GalleryThumbnail({
       window.clearTimeout(timeoutId);
       window.clearInterval(intervalId);
     };
-  }, [goTo, srcs.length]);
+  }, [goTo, isVisible, srcs.length]);
 
   const slides = srcs.length > 1 ? [...srcs, srcs[0]] : srcs;
 
   return (
     <div
+      ref={containerRef}
       className={shotClass}
       onMouseEnter={() => {
         pausedRef.current = true;
@@ -283,15 +335,28 @@ function GalleryThumbnail({
       >
         {slides.map((src, i) => {
           const clone = i >= srcs.length;
+          const srcIdx = i % srcs.length;
+          const shouldLoad = clone
+            ? isVisible &&
+              (index >= srcs.length - 1 ||
+                loadedIndices.includes(srcs.length - 1))
+            : srcIdx === 0 ||
+              (isVisible &&
+                (srcIdx === index || srcIdx === (index + 1) % srcs.length)) ||
+              loadedIndices.includes(srcIdx);
           const frameClass =
             "relative block h-full min-h-0 flex-[0_0_100%] snap-center overflow-hidden";
-          const image = (
+          const image = shouldLoad ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={src}
               alt=""
+              loading="lazy"
+              decoding="async"
               className="h-full w-full rounded-lg object-contain"
             />
+          ) : (
+            <div className="h-full w-full rounded-lg bg-surface" aria-hidden />
           );
 
           if (clone) {
@@ -308,6 +373,8 @@ function GalleryThumbnail({
               href={href}
               external={external}
               ariaLabel={title}
+              tabIndex={i === index ? 0 : -1}
+              ariaHidden={i !== index}
               className={frameClass}
             >
               {image}
@@ -318,7 +385,7 @@ function GalleryThumbnail({
       <TitleBar
         title={title}
         trailing={
-          <div className="pointer-events-auto relative z-10 flex shrink-0 items-center gap-1.5">
+          <div className="pointer-events-auto relative z-10 flex shrink-0 items-center">
             {srcs.map((src, i) => (
               <button
                 key={src}
@@ -328,12 +395,16 @@ function GalleryThumbnail({
                   .replace("{total}", String(srcs.length))}
                 aria-current={i === index || undefined}
                 onClick={() => goTo(i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index
-                    ? "w-4 bg-foreground"
-                    : "w-1.5 bg-foreground/40 hover:bg-foreground/70"
-                }`}
-              />
+                className="inline-flex h-6 items-center justify-center px-0.5"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all ${
+                    i === index
+                      ? "w-4 bg-foreground"
+                      : "w-1.5 bg-foreground/40 hover:bg-foreground/70"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         }

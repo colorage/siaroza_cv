@@ -9,5 +9,5 @@ needs_translation: false
 url: https://www.youtube.com/channel/UCF5GXo8KGXLoTWDSRH1uy6w
 logo: logo.png
 locale: en
-description: Podcast about Mahilioǔ urban development — city news and conversations with love.
+description: Podcast about Mahilioŭ urban development — city news and conversations with love.
 ---

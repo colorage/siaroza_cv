@@ -39,6 +39,8 @@ export function CaseStudyBody({ study, locale, dict }: Props) {
           markdown={body}
           locale={locale}
           slideIndexTemplate={dict.portfolio.slide}
+          prevSlideLabel={dict.portfolio.prevSlide}
+          nextSlideLabel={dict.portfolio.nextSlide}
         />
       ) : null}
 

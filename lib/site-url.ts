@@ -7,7 +7,7 @@ export function getSiteUrl(): string {
     return "https://preview.siaroza.com";
   }
   if (process.env.VERCEL_ENV === "production") {
-    return "https://siaroza.com";
+    return "https://www.siaroza.com";
   }
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;

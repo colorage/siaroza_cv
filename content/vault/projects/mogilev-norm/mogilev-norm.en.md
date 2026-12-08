@@ -13,5 +13,5 @@ links:
     href: https://t.me/mogilev_norm
 logo: logo.png
 locale: en
-description: 'City guide for Mahilioǔ — where to go so you don’t regret the time: local events, venues, and culture.'
+description: 'City guide for Mahilioŭ — where to go so you don’t regret the time: local events, venues, and culture.'
 ---

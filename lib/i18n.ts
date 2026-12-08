@@ -49,6 +49,8 @@ export type Dictionary = {
   };
   a11y: {
     skipToContent: string;
+    primaryNav: string;
+    languageSwitcher: string;
   };
   hero: {
     name: string;
@@ -58,6 +60,7 @@ export type Dictionary = {
     email: string;
     telegram: string;
     linkedin: string;
+    github: string;
   };
   experience: {
     heading: string;
@@ -81,6 +84,8 @@ export type Dictionary = {
     viewOnYouTube: string;
     slide: string;
     goToImage: string;
+    prevSlide: string;
+    nextSlide: string;
   };
   caseStudies: {
     heading: string;
@@ -141,6 +146,11 @@ export type Dictionary = {
     viewOnX: string;
     ndaNote: string;
     ndaPrivateTitle: string;
+  };
+  notFound: {
+    title: string;
+    description: string;
+    backHome: string;
   };
 };
 

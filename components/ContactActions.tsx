@@ -41,11 +41,19 @@ function LinkedInIcon() {
   );
 }
 
+function GitHubIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="currentColor">
+      <path d="M12 2C6.475 2 2 6.475 2 12a9.99 9.99 0 0 0 6.838 9.488c.5.087.687-.213.687-.475 0-.238-.012-1.025-.012-1.863-2.513.462-3.163-.612-3.363-1.175-.112-.287-.6-1.175-1.025-1.412-.35-.188-.85-.65-.012-.663.787-.012 1.35.725 1.537 1.025.9 1.513 2.338 1.088 2.913.825.087-.65.35-1.087.637-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.087.387-1.987 1.025-2.687-.1-.25-.45-1.275.1-2.65 0 0 .837-.263 2.75 1.025a9.3 9.3 0 0 1 2.5-.338 9.3 9.3 0 0 1 2.5.338c1.912-1.3 2.75-1.025 2.75-1.025.55 1.375.2 2.4.1 2.65.637.7 1.025 1.588 1.025 2.687 0 3.838-2.338 4.688-4.563 4.938.363.312.675.912.675 1.85 0 1.337-.012 2.412-.012 2.75 0 .262.187.575.687.475A10.005 10.005 0 0 0 22 12c0-5.525-4.475-10-10-10Z" />
+    </svg>
+  );
+}
+
 export function ContactActions({ dict }: Props) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <a
-        href="mailto:colorage503@gmail.com"
+        href="mailto:hi@siaroza.com"
         className={iconLinkClassName}
         aria-label={dict.hero.email}
       >
@@ -68,6 +76,15 @@ export function ContactActions({ dict }: Props) {
         aria-label={dict.hero.linkedin}
       >
         <LinkedInIcon />
+      </a>
+      <a
+        href="https://github.com/colorage"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={iconLinkClassName}
+        aria-label={dict.hero.github}
+      >
+        <GitHubIcon />
       </a>
       <a
         href="/cv/siaroza-cv.pdf"

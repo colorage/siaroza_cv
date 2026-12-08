@@ -29,7 +29,7 @@ export function PortfolioGrid({
   const Heading = headingAs;
 
   return (
-    <section id={id} className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
+    <section id={id} className="mx-auto max-w-5xl scroll-mt-28 px-6 py-24 md:scroll-mt-20">
       <Heading className="mb-12 text-3xl tracking-tight text-foreground md:text-4xl">
         {heading}
       </Heading>

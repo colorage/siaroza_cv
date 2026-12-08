@@ -9,7 +9,7 @@ title: Paliaŭničy
 youtube:
   id: FzuAH3P5Hzo
   title: Paliaŭničy — Wonder Spak
-  caption: Music video animation — Wonder Spak, filmed in Mahilioǔ.
+  caption: Music video animation — Wonder Spak, filmed in Mahilioŭ.
 ---
 
-Animation for Wonder Spak's music video Paliaŭničy (The Hunter) — a postcard from Mahilioǔ and other places close to home, for those here and those afar.
+Animation for Wonder Spak's music video Paliaŭničy (The Hunter) — a postcard from Mahilioŭ and other places close to home, for those here and those afar.

@@ -18,6 +18,8 @@ type Props = {
   markdown: string;
   locale: Locale;
   slideIndexTemplate: string;
+  prevSlideLabel?: string;
+  nextSlideLabel?: string;
 };
 
 function languageOf(node: ReactNode): { lang?: string; text: string } | null {
@@ -48,6 +50,8 @@ function MarkdownImage({ src, alt, title }: ComponentPropsWithoutRef<"img">) {
         <img
           src={src}
           alt={alt ?? ""}
+          loading="lazy"
+          decoding="async"
           className={fit ? "h-auto w-full md:w-auto" : "h-auto w-full"}
         />
       </div>
@@ -69,7 +73,13 @@ function unwrapLoneImage(children: ReactNode): ReactNode | null {
   return null;
 }
 
-export function MarkdownBody({ markdown, locale, slideIndexTemplate }: Props) {
+export function MarkdownBody({
+  markdown,
+  locale,
+  slideIndexTemplate,
+  prevSlideLabel,
+  nextSlideLabel,
+}: Props) {
   if (!markdown.trim()) return null;
 
   return (
@@ -124,6 +134,8 @@ export function MarkdownBody({ markdown, locale, slideIndexTemplate }: Props) {
                 <GalleryEmbed
                   source={code.text}
                   indexTemplate={slideIndexTemplate}
+                  prevLabel={prevSlideLabel}
+                  nextLabel={nextSlideLabel}
                 />
               );
             }

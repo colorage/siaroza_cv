@@ -10,16 +10,19 @@
     "projects": "Projekty poboczne"
   },
   "a11y": {
-    "skipToContent": "Przejdź do treści"
+    "skipToContent": "Przejdź do treści",
+    "primaryNav": "Nawigacja główna",
+    "languageSwitcher": "Język"
   },
   "hero": {
-    "name": "Siarhiej Piechcieraǔ",
+    "name": "Siarhiej Piechcieraŭ",
     "shortName": "Siaroža",
     "title": "Creative Generalist",
     "tagline": "Złożone problemy projektowe. Buduję potoki wizualne i prototypy wizji komputerowej z wykorzystaniem OpenCV i PyTorch — oraz usprawniam działające już systemy.",
     "email": "Email",
     "telegram": "Telegram",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
   },
   "experience": {
     "heading": "Doświadczenie",
@@ -42,7 +45,9 @@
     "viewOnDribbble": "Zobacz na Dribbble",
     "viewOnYouTube": "Zobacz na YouTube",
     "slide": "{current} / {total}",
-    "goToImage": "Przejdź do obrazu {n} z {total}"
+    "goToImage": "Przejdź do obrazu {n} z {total}",
+    "prevSlide": "Poprzedni obraz",
+    "nextSlide": "Następny obraz"
   },
   "caseStudies": {
     "heading": "Case studies",
@@ -128,7 +133,7 @@
     "seeAll": "Wszystkie projekty poboczne",
     "archiveTitle": "Wszystkie projekty poboczne",
     "archiveDescription": "Wdrożone produkty, eksperymenty i narzędzia miejskie.",
-    "active": "Aktywne",
+    "active": "Aktywny",
     "stage": {
       "release": "Release",
       "mvp": "MVP",
@@ -150,5 +155,10 @@
     "viewOnX": "Zobacz na X",
     "ndaNote": "Szczegóły objęte NDA.",
     "ndaPrivateTitle": "Projekt {name} nie jest publiczny"
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "description": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+    "backHome": "Wróć na stronę główną"
   }
 }

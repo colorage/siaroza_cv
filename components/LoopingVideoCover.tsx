@@ -15,18 +15,31 @@ export function LoopingVideoCover({ src, poster }: Props) {
     if (!el) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      if (reduced.matches) {
+    let visible = false;
+
+    const sync = () => {
+      if (reduced.matches || !visible) {
         el.pause();
-        el.currentTime = 0;
+        if (reduced.matches) el.currentTime = 0;
         return;
       }
       void el.play().catch(() => {});
     };
 
-    apply();
-    reduced.addEventListener("change", apply);
-    return () => reduced.removeEventListener("change", apply);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry?.isIntersecting ?? false;
+        sync();
+      },
+      { rootMargin: "150px" },
+    );
+    observer.observe(el);
+    reduced.addEventListener("change", sync);
+
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change", sync);
+    };
   }, [src]);
 
   return (
@@ -38,7 +51,7 @@ export function LoopingVideoCover({ src, poster }: Props) {
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={poster ? "none" : "metadata"}
       poster={poster}
       aria-hidden
     />

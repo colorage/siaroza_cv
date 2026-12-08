@@ -139,7 +139,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project || project.stage === "nda") return {};
   return pageMetadata({
     locale,
-    title: `${project.name} — Siaroža`,
+    title: project.name,
     description: project.description[locale],
     path: `/projects/${project.slug}`,
   });
@@ -196,9 +196,11 @@ export default async function ProjectPage({ params }: Props) {
             <span className="rounded-full border border-border px-3 py-1">
               {dict.projects.stage[project.stage]}
             </span>
-            <span className="rounded-full border border-border px-3 py-1">
-              {dict.projects.status[project.status]}
-            </span>
+            {project.status !== "active" ? (
+              <span className="rounded-full border border-border px-3 py-1">
+                {dict.projects.status[project.status]}
+              </span>
+            ) : null}
           </div>
 
           <p className="mt-8 text-[16px] leading-relaxed text-muted">

@@ -37,6 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: dict.meta.title,
       description: dict.meta.description,
     }),
+    title: {
+      default: dict.meta.title,
+      template: `%s — ${dict.hero.shortName}`,
+    },
   };
 }
 

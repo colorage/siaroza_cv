@@ -6,15 +6,20 @@ import { htmlLang, locales, swapLocalePath, type Locale } from "@/lib/i18n";
 
 type Props = {
   locale: Locale;
+  label: string;
 };
 
-export function LocaleSwitcher({ locale }: Props) {
+export function LocaleSwitcher({ locale, label }: Props) {
   const pathname = usePathname() ?? `/${locale}`;
   const searchParams = useSearchParams();
   const search = searchParams.toString();
 
   return (
-    <div className="flex shrink-0 items-center rounded-full border border-border-strong p-0.5 text-[11px] sm:text-[12px]">
+    <div
+      role="group"
+      aria-label={label}
+      className="flex shrink-0 items-center rounded-full border border-border-strong p-0.5 text-[11px] sm:text-[12px]"
+    >
       {locales.map((target) => {
         const isActive = target === locale;
         const href = `${swapLocalePath(pathname, locale, target)}${search ? `?${search}` : ""}`;

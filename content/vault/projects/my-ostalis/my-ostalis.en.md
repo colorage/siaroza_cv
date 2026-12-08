@@ -9,5 +9,5 @@ needs_translation: false
 url: https://www.youtube.com/channel/UCHgkQ6OZ5y-a-yzZt-oBCCQ
 logo: logo.png
 locale: en
-description: YouTube series on how to survive in Mahilioǔ — and make the city better.
+description: YouTube series on how to survive in Mahilioŭ — and make the city better.
 ---

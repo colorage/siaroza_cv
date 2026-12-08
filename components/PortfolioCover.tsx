@@ -10,6 +10,8 @@ export function PortfolioCover({ cover }: Props) {
     <img
       src={cover}
       alt=""
+      loading="lazy"
+      decoding="async"
       className="h-full w-full object-contain"
     />
   );

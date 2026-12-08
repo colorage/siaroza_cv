@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { getDictionary, isLocale, locales, type Locale } from "@/lib/i18n";
+import { loadOgFonts } from "@/lib/og-fonts";
 
 export const alt = "Siaroža — Creative Generalist";
 export const size = {
@@ -21,15 +20,9 @@ export default async function Image({
 }) {
   const { locale: localeParam } = await params;
   const locale: Locale = isLocale(localeParam) ? localeParam : "en";
-  const dict = await getDictionary(locale);
-
-  const [regular, medium] = await Promise.all([
-    readFile(
-      join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf"),
-    ),
-    readFile(
-      join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-Medium.ttf"),
-    ),
+  const [dict, { regular, medium }] = await Promise.all([
+    getDictionary(locale),
+    loadOgFonts(),
   ]);
 
   return new ImageResponse(

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { SiteNav } from "@/components/SiteNav";
+import { getCaseStudies } from "@/lib/vault/load";
 import { htmlLang, locales, type Dictionary, type Locale } from "@/lib/i18n";
 
 type Props = {
@@ -8,9 +10,19 @@ type Props = {
   dict: Dictionary;
 };
 
-function LocaleSwitcherFallback({ locale }: { locale: Locale }) {
+function LocaleSwitcherFallback({
+  locale,
+  label,
+}: {
+  locale: Locale;
+  label: string;
+}) {
   return (
-    <div className="flex shrink-0 items-center rounded-full border border-border-strong p-0.5 text-[11px] sm:text-[12px]">
+    <div
+      role="group"
+      aria-label={label}
+      className="flex shrink-0 items-center rounded-full border border-border-strong p-0.5 text-[11px] sm:text-[12px]"
+    >
       {locales.map((target) => {
         const isActive = target === locale;
         return (
@@ -34,6 +46,8 @@ function LocaleSwitcherFallback({ locale }: { locale: Locale }) {
 }
 
 export function SiteHeader({ locale, dict }: Props) {
+  const caseStudySlugs = getCaseStudies().map((study) => study.slug);
+
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-6">
@@ -43,36 +57,42 @@ export function SiteHeader({ locale, dict }: Props) {
         >
           {dict.hero.shortName}
         </Link>
-        <nav className="flex min-w-0 items-center gap-3 overflow-x-auto text-[12px] text-muted [scrollbar-width:none] sm:gap-5 sm:text-[13px]">
-          <Link
-            href={`/${locale}#case-studies`}
-            className="shrink-0 whitespace-nowrap transition-colors hover:text-foreground"
+        <div className="flex items-center gap-5">
+          <nav
+            aria-label={dict.a11y.primaryNav}
+            className="hidden items-center gap-5 text-[13px] text-muted md:flex"
           >
-            {dict.nav.caseStudies}
-          </Link>
-          <Link
-            href={`/${locale}/projects`}
-            className="shrink-0 whitespace-nowrap transition-colors hover:text-foreground"
+            <SiteNav
+              locale={locale}
+              nav={dict.nav}
+              caseStudySlugs={caseStudySlugs}
+            />
+          </nav>
+          <Suspense
+            fallback={
+              <LocaleSwitcherFallback
+                locale={locale}
+                label={dict.a11y.languageSwitcher}
+              />
+            }
           >
-            {dict.nav.projects}
-          </Link>
-          <Link
-            href={`/${locale}#experience`}
-            className="shrink-0 transition-colors hover:text-foreground"
-          >
-            {dict.nav.experience}
-          </Link>
-          <Link
-            href={`/${locale}/work`}
-            className="shrink-0 transition-colors hover:text-foreground"
-          >
-            {dict.nav.portfolio}
-          </Link>
-          <Suspense fallback={<LocaleSwitcherFallback locale={locale} />}>
-            <LocaleSwitcher locale={locale} />
+            <LocaleSwitcher
+              locale={locale}
+              label={dict.a11y.languageSwitcher}
+            />
           </Suspense>
-        </nav>
+        </div>
       </div>
+      <nav
+        aria-label={dict.a11y.primaryNav}
+        className="mx-auto flex max-w-5xl items-center justify-between gap-3 overflow-x-auto border-t border-border/60 px-6 py-2 text-[12px] text-muted [scrollbar-width:none] md:hidden"
+      >
+        <SiteNav
+          locale={locale}
+          nav={dict.nav}
+          caseStudySlugs={caseStudySlugs}
+        />
+      </nav>
     </header>
   );
 }

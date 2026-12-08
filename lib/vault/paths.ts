@@ -8,12 +8,22 @@ export function toPosix(filePath: string): string {
 }
 
 export function resolveSafeVaultFile(urlPath: string): string | null {
-  const decoded = decodeURIComponent(urlPath);
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(urlPath);
+  } catch {
+    return null;
+  }
   const resolved = path.resolve(VAULT_ROOT, decoded);
   const root = path.resolve(VAULT_ROOT);
   const prefix = root.endsWith(path.sep) ? root : `${root}${path.sep}`;
   if (resolved !== root && !resolved.startsWith(prefix)) return null;
   return resolved;
+}
+
+export function isAllowedMediaFile(filePath: string): boolean {
+  const ext = path.extname(filePath).toLowerCase();
+  return Object.prototype.hasOwnProperty.call(MEDIA_MIME, ext);
 }
 
 export function vaultRelative(absPath: string): string {

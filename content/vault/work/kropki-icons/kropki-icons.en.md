@@ -9,4 +9,4 @@ locale: en
 title: kropki icons
 ---
 
-Twenty grayscale map icons of Mahilioǔ landmarks — theatres, churches, and civic buildings drawn as compact geometric marks for the kropki city map.
+Twenty grayscale map icons of Mahilioŭ landmarks — theatres, churches, and civic buildings drawn as compact geometric marks for the kropki city map.

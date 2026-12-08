@@ -5,8 +5,15 @@ import { CaseStudyBody } from "@/components/CaseStudyBody";
 import { PortfolioPiece } from "@/components/PortfolioPiece";
 import { getCaseStudy, getPortfolioShot } from "@/lib/vault/load";
 import { isStandaloneShot } from "@/lib/vault/portfolio-utils";
-import { getDictionary, isLocale, locales, type Locale } from "@/lib/i18n";
+import {
+  getDictionary,
+  htmlLang,
+  isLocale,
+  locales,
+  type Locale,
+} from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
+import { getSiteUrl } from "@/lib/site-url";
 import { getWorkSlugs } from "@/lib/work";
 
 type Props = {
@@ -57,8 +64,33 @@ export default async function WorkPage({ params }: Props) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
+  const siteUrl = getSiteUrl();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: study.title[locale],
+    ...(study.subtitle ? { headline: study.subtitle[locale] } : {}),
+    description: study.summary[locale],
+    url: `${siteUrl}/${locale}/work/${study.slug}`,
+    inLanguage: htmlLang(locale),
+    ...(study.stack?.length ? { keywords: study.stack.join(", ") } : {}),
+    ...(study.cover ? { image: `${siteUrl}${study.cover}` } : {}),
+    author: {
+      "@type": "Person",
+      name: dict.hero.name,
+      alternateName: dict.hero.shortName,
+      url: `${siteUrl}/${locale}`,
+    },
+  };
+
   return (
     <article className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Link
         href={`/${locale}#case-studies`}
         className="text-[13px] text-muted transition-colors hover:text-foreground"

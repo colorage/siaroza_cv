@@ -9,4 +9,4 @@ locale: en
 title: City Hall
 ---
 
-Die-cut sticker of Mahilioǔ City Hall — the demolished town hall as a mark of freedom and independence.
+Die-cut sticker of Mahilioŭ City Hall — the demolished town hall as a mark of freedom and independence.

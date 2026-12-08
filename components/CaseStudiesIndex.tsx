@@ -13,20 +13,20 @@ export function CaseStudiesIndex({ locale, dict }: Props) {
   return (
     <section
       id="case-studies"
-      className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
+      className="mx-auto max-w-5xl scroll-mt-28 px-6 py-24 md:scroll-mt-20"
     >
       <h2 className="mb-12 text-3xl tracking-tight text-foreground md:text-4xl">
         {dict.caseStudies.heading}
       </h2>
 
-      <ul className="max-w-3xl divide-y divide-border">
+      <ul className="divide-y divide-border">
         {studies.map((study) => (
           <li key={study.slug} className="py-10 first:pt-0">
             <Link
               href={`/${locale}/work/${study.slug}`}
               className="group flex items-start justify-between gap-5 md:gap-8"
             >
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 max-w-2xl flex-1">
                 <h3 className="text-2xl leading-tight tracking-tight text-foreground transition-opacity group-hover:opacity-70 md:text-3xl">
                   {study.title[locale]}
                 </h3>
@@ -40,7 +40,7 @@ export function CaseStudiesIndex({ locale, dict }: Props) {
                 </p>
               </div>
               <div
-                className="h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-surface md:h-28 md:w-40"
+                className="h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-surface ring-1 ring-inset ring-border md:h-28 md:w-40"
                 aria-hidden
               >
                 {study.cover ? (
@@ -50,7 +50,9 @@ export function CaseStudiesIndex({ locale, dict }: Props) {
                     alt=""
                     width={160}
                     height={112}
-                    className="h-full w-full object-contain"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
                   />
                 ) : null}
               </div>

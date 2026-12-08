@@ -1,8 +1,10 @@
+import Link from "next/link";
 import {
+  getCaseStudies,
   getEarlierExperience,
   getFeaturedExperience,
 } from "@/lib/vault/load";
-import type { ExperienceItem } from "@/lib/vault/types";
+import type { CaseStudy, ExperienceItem } from "@/lib/vault/types";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 type Props = {
@@ -10,14 +12,59 @@ type Props = {
   dict: Dictionary;
 };
 
+const MONTHS: Record<"by" | "pl", Record<string, string>> = {
+  by: {
+    Jan: "студз.",
+    Feb: "лют.",
+    Mar: "сак.",
+    Apr: "крас.",
+    May: "май",
+    Jun: "чэрв.",
+    Jul: "ліп.",
+    Aug: "жн.",
+    Sep: "вер.",
+    Oct: "кастр.",
+    Nov: "ліст.",
+    Dec: "снеж.",
+  },
+  pl: {
+    Jan: "sty",
+    Feb: "lut",
+    Mar: "mar",
+    Apr: "kwi",
+    May: "maj",
+    Jun: "cze",
+    Jul: "lip",
+    Aug: "sie",
+    Sep: "wrz",
+    Oct: "paź",
+    Nov: "lis",
+    Dec: "gru",
+  },
+};
+
+function formatDate(value: string, locale: Locale): string {
+  if (locale === "en") return value;
+  const match = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(.*)$/.exec(
+    value.trim(),
+  );
+  if (!match) return value;
+  const localizedMonth = MONTHS[locale][match[1]];
+  return localizedMonth ? `${localizedMonth}${match[2]}` : value;
+}
+
 function ExperienceRow({
   item,
   locale,
   index,
+  studies,
+  caseStudiesLabel,
 }: {
   item: ExperienceItem;
   locale: Locale;
   index: number;
+  studies: CaseStudy[];
+  caseStudiesLabel: string;
 }) {
   return (
     <li
@@ -34,7 +81,7 @@ function ExperienceRow({
             <p className="mt-1 text-[15px] text-muted">{item.company}</p>
           </div>
           <p className="font-mono text-[12px] tracking-wide text-muted uppercase">
-            {item.start} — {item.end}
+            {formatDate(item.start, locale)} — {formatDate(item.end, locale)}
           </p>
         </div>
         <ul className="mt-4 space-y-2">
@@ -47,6 +94,22 @@ function ExperienceRow({
             </li>
           ))}
         </ul>
+        {studies.length > 0 ? (
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="mr-1 font-mono text-[11px] tracking-wide text-muted uppercase">
+              {caseStudiesLabel}:
+            </span>
+            {studies.map((study) => (
+              <Link
+                key={study.slug}
+                href={`/${locale}/work/${study.slug}`}
+                className="inline-flex items-center gap-1 rounded-full border border-border-strong px-3 py-1 text-[12px] text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                {study.title[locale]} →
+              </Link>
+            ))}
+          </div>
+        ) : null}
       </div>
     </li>
   );
@@ -55,9 +118,19 @@ function ExperienceRow({
 export function ExperienceTimeline({ locale, dict }: Props) {
   const featured = getFeaturedExperience();
   const earlier = getEarlierExperience();
+  const studiesByExperience = new Map<string, CaseStudy[]>();
+  for (const study of getCaseStudies()) {
+    if (!study.experienceId) continue;
+    const list = studiesByExperience.get(study.experienceId) ?? [];
+    list.push(study);
+    studiesByExperience.set(study.experienceId, list);
+  }
 
   return (
-    <section id="experience" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-24">
+    <section
+      id="experience"
+      className="mx-auto max-w-5xl scroll-mt-28 px-6 py-24 md:scroll-mt-20"
+    >
       <h2 className="mb-12 text-3xl tracking-tight text-foreground md:text-4xl">
         {dict.experience.heading}
       </h2>
@@ -69,6 +142,8 @@ export function ExperienceTimeline({ locale, dict }: Props) {
             item={item}
             locale={locale}
             index={index}
+            studies={studiesByExperience.get(item.id) ?? []}
+            caseStudiesLabel={dict.experience.caseStudies}
           />
         ))}
       </ol>
@@ -91,6 +166,8 @@ export function ExperienceTimeline({ locale, dict }: Props) {
                 item={item}
                 locale={locale}
                 index={index}
+                studies={studiesByExperience.get(item.id) ?? []}
+                caseStudiesLabel={dict.experience.caseStudies}
               />
             ))}
           </ol>

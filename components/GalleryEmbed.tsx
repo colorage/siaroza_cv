@@ -8,6 +8,8 @@ import { MEDIA_PREFIX, resolveSafeVaultFile } from "@/lib/vault/paths";
 type Props = {
   source: string;
   indexTemplate: string;
+  prevLabel?: string;
+  nextLabel?: string;
 };
 
 const FALLBACK = { width: 2160, height: 1080 };
@@ -31,7 +33,12 @@ function probeSrc(src: string): { width: number; height: number } {
   }
 }
 
-export function GalleryEmbed({ source, indexTemplate }: Props) {
+export function GalleryEmbed({
+  source,
+  indexTemplate,
+  prevLabel,
+  nextLabel,
+}: Props) {
   const images = parseGalleryFence(source);
   if (images.length === 0) return null;
 
@@ -47,6 +54,8 @@ export function GalleryEmbed({ source, indexTemplate }: Props) {
         width={first.width}
         height={first.height}
         indexTemplate={indexTemplate}
+        prevLabel={prevLabel}
+        nextLabel={nextLabel}
       />
     </div>
   );
