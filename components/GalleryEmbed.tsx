@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { existsSync, readFileSync } from "node:fs";
 import { imageSize } from "image-size";
 import "server-only";
@@ -42,8 +43,46 @@ export function GalleryEmbed({
   const images = parseGalleryFence(source);
   if (images.length === 0) return null;
 
-  const first = probeSrc(images[0].src);
+  const probed = images.map((image) => ({
+    ...image,
+    ...probeSrc(image.src),
+  }));
+  const first = probed[0];
   const label = images.find((image) => image.alt)?.alt ?? "Gallery";
+  const isPortraitStrip = probed.every(({ width, height }) => height > width);
+
+  if (isPortraitStrip) {
+    return (
+      <figure className="my-8 w-full">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={label}
+          className="overflow-x-auto overscroll-x-contain snap-x snap-proximity pb-3 [scrollbar-color:color-mix(in_oklab,var(--foreground)_28%,transparent)_transparent] [scrollbar-width:thin]"
+        >
+          <ul className="flex w-max gap-4">
+            {probed.map((image) => (
+              <li
+                key={image.src}
+                className="relative h-[420px] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-surface md:h-[520px]"
+                style={{ aspectRatio: `${image.width} / ${image.height}` }}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(min-width: 768px) 240px, 194px"
+                  className="object-cover"
+                  loading="lazy"
+                  unoptimized={image.src.startsWith("/media/")}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </figure>
+    );
+  }
 
   return (
     <div className="my-8 w-full">
