@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import { ContactActions } from "@/components/ContactActions";
+import { RotatingTitle } from "@/components/RotatingTitle";
 import { SkillCursorTrail } from "@/components/SkillCursorTrail";
 import type { Dictionary } from "@/lib/i18n";
 
@@ -61,9 +62,7 @@ export function Hero({ dict }: Props) {
         <h1 className="animate-fade-up-delay max-w-3xl text-[clamp(2.25rem,10vw,4.5rem)] leading-[1.05] font-normal tracking-[-0.03em] text-foreground">
           {dict.hero.name}
         </h1>
-        <p className="animate-fade-up-delay mt-4 text-lg tracking-tight text-foreground md:mt-5 md:text-2xl">
-          {dict.hero.title}
-        </p>
+        <RotatingTitle />
         <p className="animate-fade-up-delay-2 mt-3 max-w-xl text-[15px] leading-relaxed text-muted md:mt-4">
           {dict.hero.tagline}
         </p>

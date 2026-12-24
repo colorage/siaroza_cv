@@ -3,8 +3,20 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import matter from "gray-matter";
+import { cvVersions } from "../content/cv";
 import { localized } from "../lib/vault/markdown";
 import { isAllowedMediaFile, resolveSafeVaultFile } from "../lib/vault/paths";
+
+test("each rotating job title has its own downloadable CV", () => {
+  assert.equal(cvVersions.length, 4);
+  assert.equal(new Set(cvVersions.map(({ title }) => title)).size, 4);
+  for (const { title, href } of cvVersions) {
+    assert.equal(href, `/cv/Siaroza_${title.replaceAll(" ", "_")}.pdf`);
+    const pdf = readFileSync(path.join(process.cwd(), "public", href));
+    assert.equal(pdf.toString("ascii", 0, 5), "%PDF-", title);
+  }
+  assert.ok(existsSync("public/cv/siaroza-cv.pdf"));
+});
 
 function walkFiles(dir: string, ext: string, acc: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

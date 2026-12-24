@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n";
+import { CvDownload } from "@/components/CvDownload";
 
 type Props = {
   dict: Dictionary;
@@ -86,13 +87,7 @@ export function ContactActions({ dict }: Props) {
       >
         <GitHubIcon />
       </a>
-      <a
-        href="/cv/siaroza-cv.pdf"
-        download
-        className="inline-flex items-center rounded-full bg-button px-5 py-2.5 text-[14px] font-medium text-button-fg transition-opacity hover:opacity-90"
-      >
-        {dict.experience.downloadCv}
-      </a>
+      <CvDownload label={dict.experience.downloadCv} />
     </div>
   );
 }

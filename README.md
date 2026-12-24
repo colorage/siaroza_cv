@@ -36,5 +36,6 @@ Source of truth is the Obsidian vault at [`content/vault/`](content/vault/) — 
 - Case studies: `content/vault/case-studies/`
 - Pet projects: `content/vault/projects/{slug}/`
 - UI strings: `messages/en.json`, `messages/by.json`, `messages/pl.json`
-- CV PDF: `public/cv/siaroza-cv.pdf`
+- CV titles and download order: `content/cv.ts`
+- CV PDFs: `public/cv/` (keep `siaroza-cv.pdf` for existing links)
 
